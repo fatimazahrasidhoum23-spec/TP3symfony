@@ -1,0 +1,52 @@
+{% extends 'layout/main.html.twig' %}
+
+{% block title %}Product{% endblock %}
+
+{% block content %}
+<div class="row mt-5">
+    <div class="col-md-6">
+        <img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg?auto=compress&cs=tinysrgb&w=800"
+             class="img-fluid rounded">
+    </div>
+
+    <div class="col-md-6">
+        <h2>Wireless Headphones</h2>
+
+
+
+
+        <p class="text-muted fs-4">129.99 $</p>
+
+        <p>
+            High quality wireless headphones with noise cancellation
+            and long battery life.
+        </p>
+
+        <ul class="list-unstyled">
+            <li><strong>Brand:</strong> SoundPro</li>
+            <li><strong>Connectivity:</strong> Bluetooth</li>
+            <li><strong>Battery:</strong> 30h</li>
+        </ul>
+
+        {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_label(form.qty) }}
+                {{ form_widget(form.qty) }}
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(form.variant) }}
+                {{ form_widget(form.variant) }}
+            </div>
+
+            <button class="btn btn-success">
+                Add to cart
+            </button>
+        {{ form_end(form) }}
+
+        {% for msg in app.flashes('success') %}
+            <div class="alert alert-success mt-3">{{ msg }}</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
